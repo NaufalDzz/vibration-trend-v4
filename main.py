@@ -9,7 +9,7 @@ def f(timestamps,values):
   if e>.4 and d>1.4:
    w=[i for i in range(n) if y[i]>h]
    if len(w)-4<=w[-3]-w[2] or t[w[-3]]-t[w[2]]<14 or d>2.5:t,y=zip(*[(t[i],y[i]) for i in w])
- if len(t)>2:
+ if len(t)>14:
   u=[y[2],*y,y[-3]]
   w=[(t[i],y[i]) for i in range(len(t)) if abs(y[i]-q(u[i:i+3]))<.6]
   if len(w)>14:t,y=zip(*w)
@@ -56,4 +56,5 @@ def f(timestamps,values):
  return'no_change',None
 a,b=os.environ.get('MAKEFUN_INPUT_DIR','/input'),os.environ.get('MAKEFUN_OUTPUT_DIR','/output')
 for p in os.listdir(a):
- if p.endswith('.in'):json.dump(dict(zip(('label','onset_time'),f(**json.load(open(a+'/'+p))))),open(b+'/'+p[:-2]+'out','w'))
+ if p.endswith('.in'):
+  with open(b+'/'+p[:-2]+'out','w') as o:json.dump(dict(zip(('label','onset_time'),f(**json.load(open(a+'/'+p))))),o)
